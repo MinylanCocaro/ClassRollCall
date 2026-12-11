@@ -1,0 +1,28 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  msvc:
+    name: MSVC (Release x64)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: microsoft/setup-msbuild@v2
+
+      - name: Build
+        run: msbuild ClassRollCall.sln /p:Configuration=Release /p:Platform=x64 /m /v:minimal
+
+      - name: Check output
+        run: dir dist\x64\Release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ClassRollCall-x64
+          path: dist/x64/Release/ClassRollCall.exe
+          if-no-files-found: error

@@ -1,6 +1,10 @@
 // 全班点名程序（动画版）
-// 依赖：Windows 7+、MinGW / Dev-C++，编译参数见 README
-// 源码为 UTF-8，编译时用 -fexec-charset=GBK 保证中文字面量在 Windows 上正常显示
+// 依赖：Windows 7+，MinGW / Dev-C++ / Visual Studio 2019+
+// 源码为 UTF-8，需把字符串字面量按 GBK 编码（MinGW: -fexec-charset=GBK，MSVC: /execution-charset:.936）
+
+// 必须在包含 windows.h 之前取消 Unicode 宏，否则 API 会解析成 ...W 版本，char* 参数无法编译
+#undef UNICODE
+#undef _UNICODE
 
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -14,9 +18,11 @@
 #include <chrono>
 #include <stdexcept>
 
-// 强制使用 ANSI 版本 API，避免 Unicode 宽字符报错
-#undef UNICODE
-#undef _UNICODE
+#ifdef _MSC_VER
+#pragma comment(lib, "user32.lib")
+#pragma comment(lib, "gdi32.lib")
+#endif
+
 
 // ---------------- 随机数 ----------------
 
